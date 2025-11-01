@@ -3,7 +3,7 @@ services:
     container_name: postgres_database
     image: postgres:18
     volumes:
-      - ./postgres:/var/lib/postgresql/data
+      - ./postgres:/var/lib/postgresql/18/data
     environment:
       - POSTGRES_PASSWORD=123456
     restart: unless-stopped
@@ -13,7 +13,7 @@ services:
   pgAdmin:
     depends_on:
       - db
-    image: dpage/pgadmin4:10
+    image: dpage/pgadmin4:8.10
     volumes:
       - ./pgadmin:/var/lib/pgadmin
     ports:
