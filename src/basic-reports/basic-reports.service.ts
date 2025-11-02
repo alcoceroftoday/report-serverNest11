@@ -1,16 +1,7 @@
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import { PrismaClient } from 'generated/prisma/client';
-
-import PdfPrinter from 'pdfmake';
-import type { TDocumentDefinitions } from 'pdfmake/interfaces';
-const fonts = {
-  Roboto: {
-    normal: 'fonts/Roboto-Regular.ttf',
-    bold: 'fonts/Roboto-Medium.ttf',
-    italics: 'fonts/Roboto-Italic.ttf',
-    bolditalics: 'fonts/Roboto-MediumItalic.ttf',
-  },
-};
+import { PrinterService } from '../printer/printer.service';
+import { getHelloWorldReport } from '../reports/hello-world.report';
 
 @Injectable()
 export class BasicReportsService extends PrismaClient implements OnModuleInit {
@@ -19,12 +10,12 @@ export class BasicReportsService extends PrismaClient implements OnModuleInit {
     console.log('Connected to database');
   }
 
+  constructor(private readonly printer: PrinterService) {
+    super();
+  }
+
   hello() {
-    const printer = new PdfPrinter(fonts);
-    const docDefinition: TDocumentDefinitions = {
-      content: ['Hola Mundo'],
-    };
-    const doc = printer.createPdfKitDocument(docDefinition);
-    return doc;
+    const docDefinition = getHelloWorldReport({ name: 'david' });
+    return this.printer.createPdf(docDefinition);
   }
 }
