@@ -3,7 +3,7 @@ services:
     container_name: postgres_database
     image: postgres:18
     volumes:
-      - ./postgres:/var/lib/postgresql/18/data
+      - postgres-data:/var/lib/postgresql/
     environment:
       - POSTGRES_PASSWORD=123456
     restart: unless-stopped
@@ -15,10 +15,13 @@ services:
       - db
     image: dpage/pgadmin4:8.10
     volumes:
-      - ./pgadmin:/var/lib/pgadmin
+      - pgadmin-data:/var/lib/pgadmin
     ports:
       - "8080:80"
     environment:
       - PGADMIN_DEFAULT_PASSWORD=123456
       - PGADMIN_DEFAULT_EMAIL=dalcocer@google.com
     restart: unless-stopped
+volumes:
+  postgres-data:
+  pgadmin-data:
