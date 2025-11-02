@@ -1,12 +1,18 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Res } from '@nestjs/common';
 import { BasicReportsService } from './basic-reports.service';
+import type { Response } from 'express';
 
 @Controller('basic-reports')
 export class BasicReportsController {
   constructor(private readonly basicReportsService: BasicReportsService) {}
 
   @Get()
-  async hello() {
-    return await this.basicReportsService.hello();
+  hello(@Res() response: Response) {
+    const pdfDoc = this.basicReportsService.hello();
+
+    response.setHeader('Content-Type', 'application/pdf');
+    pdfDoc.info.Title = 'Hello-World';
+    pdfDoc.pipe(response);
+    pdfDoc.end();
   }
 }
