@@ -1,4 +1,9 @@
-import type { StyleDictionary, TDocumentDefinitions } from 'pdfmake/interfaces';
+import type {
+  Content,
+  StyleDictionary,
+  TDocumentDefinitions,
+} from 'pdfmake/interfaces';
+import { DateFormatter } from '../helpers/date-formatter';
 
 interface ReportOptions {
   name: string;
@@ -8,7 +13,7 @@ const style: StyleDictionary = {
     fontSize: 22,
     bold: true,
     alignment: 'center',
-    margin: [0, 0, 0, 20],
+    margin: [0, 60, 0, 20],
   },
   body: {
     alignment: 'justify',
@@ -18,6 +23,21 @@ const style: StyleDictionary = {
     fontSize: 14,
     bold: true,
   },
+  footer: {
+    fontSize: 10,
+    italics: true,
+    alignment: 'center',
+    margin: [0, 0, 0, 20],
+  },
+};
+
+const logo: Content = {
+  image: 'src/assets/tucan-code-logo.png',
+  width: 100,
+  height: 100,
+  background: '#FFFFFF',
+  alignment: 'left',
+  margin: [20, 0, 0, 20],
 };
 
 export const getEmploymentLetter = (
@@ -25,6 +45,18 @@ export const getEmploymentLetter = (
 ): TDocumentDefinitions => {
   const docDefinition: TDocumentDefinitions = {
     styles: style,
+    pageMargins: [40, 60, 40, 60],
+    header: {
+      columns: [
+        logo,
+        {
+          text: DateFormatter.getDDMMYYYY(new Date()),
+          alignment: 'right',
+          margin: [20, 20],
+        },
+      ],
+    },
+
     content: [
       {
         text: `CONSTANCIA DE EMPLEO`,
@@ -42,6 +74,11 @@ procedimientos establecidos por la empresa.\n\nEsta constancia se expide a solic
         style: 'signature',
       },
     ],
+
+    footer: {
+      text: 'Este documento es una constancia de empleo y no representa un compromiso laboral.',
+      style: 'footer',
+    },
   };
 
   return docDefinition;
